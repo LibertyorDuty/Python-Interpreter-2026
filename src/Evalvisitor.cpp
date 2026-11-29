@@ -543,8 +543,21 @@ std::any EvalVisitor::visitExpr_stmt(Python3Parser::Expr_stmtContext *ctx)
     { // 若为增量赋值操作，只有一个运算符
         auto target = lists[0];
         auto names = targetNames(target);
+        std::any single_old;
+        std::string single_name;
         int op_type = std::any_cast<int>(visit(ctx->augassign()));
+        std::vector<std::any> old_values;
         bool if_single = (target->test().size() == 1 && target->COMMA().empty());
+        if (if_single)
+        {
+            single_name = anyToString(names[0]);
+            single_old = getVariable(single_name);
+        }
+        else
+        {
+            for (int i = 0; i < names.size(); i++)
+                old_values.push_back(getVariable(anyToString(names[i])));
+        }
         std::any tmp = visit(lists[1]);
         if (if_single) // 表示单元素增量赋值
         {
@@ -555,20 +568,15 @@ std::any EvalVisitor::visitExpr_stmt(Python3Parser::Expr_stmtContext *ctx)
             }
             std::string name = anyToString(names[0]);
             std::any old = getVariable(name);
-            setVariable(name, calc(old, op_type, tmp));
+            setVariable(name, calc(single_old, op_type, tmp));
         }
         else
         {
             std::vector<std::any> Tuple = std::any_cast<std::vector<std::any>>(tmp);
             int n = Tuple.size();
-            std::vector<std::any> st;
             for (int i = 0; i < n; i++)
             {
-                st.push_back(getVariable(anyToString(names[i])));
-            }
-            for (int i = 0; i < n; i++)
-            {
-                setVariable(anyToString(names[i]), calc(st[i], op_type, Tuple[i]));
+                setVariable(anyToString(names[i]), calc(old_values[i], op_type, Tuple[i]));
             }
         }
     }
