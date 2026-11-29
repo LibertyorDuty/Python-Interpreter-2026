@@ -348,18 +348,17 @@ std::any EvalVisitor::visitFuncdef(Python3Parser::FuncdefContext *ctx)
     Function now;
     std::string name = ctx->NAME()->getText();
     now.suite = ctx->suite();
-    if (visit(ctx->parameters()).has_value())
-        now.m = std::any_cast<Para>(visit(ctx->parameters()));
+    now.m = std::any_cast<Para>(visit(ctx->parameters()));
     mp_Func[name] = now;
     return std::any();
 }
 
 std::any EvalVisitor::visitParameters(Python3Parser::ParametersContext *ctx)
 {
+    Para p;
     if (ctx->typedargslist())
-        return visit(ctx->typedargslist());
-    else
-        return std::any();
+        p = std::any_cast<Para>(visit(ctx->typedargslist()));
+    return p;
 }
 
 std::any EvalVisitor::visitTypedargslist(Python3Parser::TypedargslistContext *ctx)
