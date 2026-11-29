@@ -1004,12 +1004,10 @@ std::any EvalVisitor::visitAtom_expr(Python3Parser::Atom_exprContext *ctx)
     else
     { // 此部分涉及函数
         std::string name = ctx->atom()->NAME()->getText();
+        std::vector<CallArg> args = std::any_cast<std::vector<CallArg>>(visit(ctx->trailer()));
         if (name == "print")
         {
             auto *trailer = ctx->trailer();
-            std::vector<CallArg> args;
-            if (trailer->arglist() != nullptr)
-                args = std::any_cast<std::vector<CallArg>>(visit(trailer->arglist()));
             for (int i = 0; i < args.size(); i++)
             {
                 if (i > 0)
@@ -1021,25 +1019,24 @@ std::any EvalVisitor::visitAtom_expr(Python3Parser::Atom_exprContext *ctx)
         }
         else if (name == "int")
         {
-            return builtinint(visit(ctx->trailer()));
+            return builtinint(args[0].value);
         }
         else if (name == "str")
         {
-            return builtinstr(visit(ctx->trailer()));
+            return builtinstr(args[0].value);
         }
         else if (name == "float")
         {
-            return builtindouble(visit(ctx->trailer()));
+            return builtindouble(args[0].value);
         }
         else if (name == "bool")
         {
-            return toBool(visit(ctx->trailer()));
+            return toBool(args[0].value);
         }
         else
         {
             Function fn = mp_Func[name];
             std::unordered_map<std::string, std::any> local;
-            std::vector<CallArg> args = std::any_cast<std::vector<CallArg>>(visit(ctx->trailer()));
             std::vector<bool> if_bound(fn.m.names.size(), false);
             int n = args.size();
             int now_pos = 0;
