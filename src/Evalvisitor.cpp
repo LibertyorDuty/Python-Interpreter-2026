@@ -1082,9 +1082,9 @@ std::any EvalVisitor::visitAtom_expr(Python3Parser::Atom_exprContext *ctx)
             {
                 result = ret.value;
             }
+            Local.pop_back();
             return result;
         }
-        return std::any();
     }
 }
 
