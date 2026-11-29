@@ -524,7 +524,14 @@ std::vector<std::string> EvalVisitor::targetNames(Python3Parser::TestlistContext
     int n = testlist.size();
     for (int i = 0; i < n; i++)
     {
-        name.push_back((anyToString)(ctx->test(i)->getText()));
+        std::string s = (anyToString)(ctx->test(i)->getText());
+        while (s.size() >= 2 &&
+               s.front() == '(' &&
+               s.back() == ')')
+        {
+            s = s.substr(1, s.size() - 2);
+        }
+        name.push_back(s);
     }
     return name;
 }
@@ -610,7 +617,6 @@ std::any EvalVisitor::visitAugassign(Python3Parser::AugassignContext *ctx)
     else
         return 5;
 }
-
 std::any EvalVisitor::visitTestlist(Python3Parser::TestlistContext *ctx)
 {
     auto tests = ctx->test();
