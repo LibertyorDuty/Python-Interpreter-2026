@@ -28,6 +28,20 @@ class EvalVisitor : public Python3ParserBaseVisitor
     std::any visitAugassign(Python3Parser::AugassignContext *ctx) override;
     std::any visitExpr_stmt(Python3Parser::Expr_stmtContext *ctx) override;
     std::vector<std::string> targetNames(Python3Parser::TestlistContext *ctx);
+    std::any visitCompound_stmt(Python3Parser::Compound_stmtContext *ctx) override;
+    std::any visitIf_stmt(Python3Parser::If_stmtContext *ctx) override;
+    std::any visitFlow_stmt(Python3Parser::Flow_stmtContext *ctx) override;
+    std::any visitBreak_stmt(Python3Parser::Break_stmtContext *ctx) override;
+    std::any visitContinue_stmt(Python3Parser::Continue_stmtContext *ctx) override;
+    std::any visitReturn_stmt(Python3Parser::Return_stmtContext *ctx) override;
+    std::any visitWhile_stmt(Python3Parser::While_stmtContext *ctx) override;
+    std::any visitFuncdef(Python3Parser::FuncdefContext *ctx) override;
+    std::any visitTfpdef(Python3Parser::TfpdefContext *ctx) override;
+    std::any visitTypedargslist(Python3Parser::TypedargslistContext *ctx) override;
+    std::any visitParameters(Python3Parser::ParametersContext *ctx) override;
+    std::any visitTrailer(Python3Parser::TrailerContext *ctx) override;
+    std::any visitArglist(Python3Parser::ArglistContext *ctx) override;
+    std::any visitArgument(Python3Parser::ArgumentContext *ctx) override;
     // TODO: override all methods of Python3ParserBaseVisitor
 };
 

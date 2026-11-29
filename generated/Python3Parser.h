@@ -213,9 +213,12 @@ public:
         FuncdefContext(antlr4::ParserRuleContext *parent, size_t invokingState);
         virtual size_t getRuleIndex() const override;
         antlr4::tree::TerminalNode *DEF();
+
         antlr4::tree::TerminalNode *NAME();
         ParametersContext *parameters();
+
         antlr4::tree::TerminalNode *COLON();
+
         SuiteContext *suite();
 
         virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
@@ -424,11 +427,14 @@ public:
         virtual size_t getRuleIndex() const override;
 
         antlr4::tree::TerminalNode *IF();
+
         std::vector<TestContext *> test();
         TestContext *test(size_t i);
+
         std::vector<antlr4::tree::TerminalNode *> COLON();
         antlr4::tree::TerminalNode *COLON(size_t i);
         std::vector<SuiteContext *> suite();
+
         SuiteContext *suite(size_t i);
         std::vector<antlr4::tree::TerminalNode *> ELIF();
         antlr4::tree::TerminalNode *ELIF(size_t i);
@@ -445,6 +451,7 @@ public:
         While_stmtContext(antlr4::ParserRuleContext *parent, size_t invokingState);
         virtual size_t getRuleIndex() const override;
         antlr4::tree::TerminalNode *WHILE();
+
         TestContext *test();
         antlr4::tree::TerminalNode *COLON();
         SuiteContext *suite();

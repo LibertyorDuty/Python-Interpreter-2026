@@ -123,12 +123,12 @@ not
     
     ```python
     x = 1
-    y = 2
+    y = 2   
     print(f"Value of {'x + y'} is {x + y}")
     # output: Value of x + y is 3
     
     # Notice that f-string literal is also an expression.
-    print(f"{f"{True}"} == True")
+    print(f"{f"{True}"} == True")                              
     # output: True == True
     
     print(f"The value of f\"{{True}}\" is \"{True}\"")
