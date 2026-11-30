@@ -872,11 +872,13 @@ static std::string transfer_format_string(const std::string &s)
         {
             result.push_back('{');
             i += 2;
+            continue;
         }
         if (s[i] == '}' && i + 1 < n && s[i + 1] == '}')
         {
             result.push_back('}');
             i += 2;
+            continue;
         }
         if (s[i] != '\\' || i + 1 >= n)
         {
@@ -899,6 +901,7 @@ static std::string transfer_format_string(const std::string &s)
             result += '"';
         else
             result += c;
+        i++;
     }
     return result;
 }
