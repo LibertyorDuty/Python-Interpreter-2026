@@ -1,5 +1,5 @@
 #include "int2048.h"
-#include <algorithm> 
+#include <algorithm>
 #include <complex>
 #define LL long long
 namespace sjtu
@@ -79,7 +79,7 @@ namespace sjtu
         *this = int2048(s);
     }
 
-    void int2048::print()
+    void int2048::print() const
     {
         if (digit.empty())
             printf("0");

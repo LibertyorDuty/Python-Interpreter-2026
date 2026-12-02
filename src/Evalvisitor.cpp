@@ -809,7 +809,7 @@ static void printValue(const std::any &v)
     }
     else if (const LL *p = std::any_cast<LL>(&v))
     {
-        std::cout << *p;
+        p->print();
     }
     else if (const double *p = std::any_cast<double>(&v))
     {
@@ -1058,8 +1058,10 @@ std::any EvalVisitor::visitAtom_expr(Python3Parser::Atom_exprContext *ctx)
         }
         else
         {
-            Function fn = mp_Func[name];
+            auto it = mp_Func.find(name);
+            const Function &fn = it->second;
             std::unordered_map<std::string, std::any> local;
+            local.reserve(fn.m.names.size());
             std::vector<bool> if_bound(fn.m.names.size(), false);
             int n = args.size();
             int now_pos = 0;
@@ -1091,7 +1093,7 @@ std::any EvalVisitor::visitAtom_expr(Python3Parser::Atom_exprContext *ctx)
                     local[fn.m.names[i]] = fn.m.defaults[i];
                 }
             }
-            Local.push_back(local);
+            Local.emplace_back(std::move(local));
             std::any result;
             try
             {
