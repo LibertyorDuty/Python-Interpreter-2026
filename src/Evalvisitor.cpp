@@ -258,7 +258,7 @@ std::any calc(const std::any &x, int op, const std::any &y)
         {
             LL tim = anyToLL(y);
             std::string tmp;
-            for (LL i = 1; i <= tim; i = i + 1)
+            for (int i = 1; i <= tim; i = i + 1)
             {
                 tmp += anyToString(x);
             }
@@ -268,7 +268,7 @@ std::any calc(const std::any &x, int op, const std::any &y)
         {
             LL tim = anyToLL(x);
             std::string tmp;
-            for (LL i = 1; i <= tim; i = i + 1)
+            for (int i = 1; i <= tim; i = i + 1)
             {
                 tmp += anyToString(y);
             }
@@ -1024,7 +1024,6 @@ std::any EvalVisitor::visitAtom_expr(Python3Parser::Atom_exprContext *ctx)
         std::vector<CallArg> args = std::any_cast<std::vector<CallArg>>(visit(ctx->trailer()));
         if (name == "print")
         {
-            auto *trailer = ctx->trailer();
             for (int i = 0; i < args.size(); i++)
             {
                 if (i > 0)
