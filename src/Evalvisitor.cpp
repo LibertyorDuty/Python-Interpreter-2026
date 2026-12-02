@@ -161,6 +161,21 @@ static std::string transfer_string(const std::string &s)
     return result;
 }
 
+static std::string repeat_str(const std::string &s, const std::any &count)
+{
+    LL tim = anyToLL(count);
+    std::ostringstream oss;
+    oss << tim;
+    long long times;
+    times = std::stoll(oss.str());
+    size_t n = static_cast<size_t>(times);
+    std::string result;
+    result.reserve(s.size() * n);
+    for (size_t i = 0; i < n; i++)
+        result.append(s);
+    return result;
+}
+
 static bool compareValues(const std::any &x, int op, const std::any &y)
 {
     if (!x.has_value() || !y.has_value())
@@ -256,23 +271,11 @@ std::any calc(const std::any &x, int op, const std::any &y)
     { // 乘
         if (isString(x))
         {
-            LL tim = anyToLL(y);
-            std::string tmp;
-            for (int i = 1; i <= tim; i = i + 1)
-            {
-                tmp += anyToString(x);
-            }
-            return tmp;
+            return repeat_str(anyToString(x), y);
         }
         else if (isString(y))
         {
-            LL tim = anyToLL(x);
-            std::string tmp;
-            for (int i = 1; i <= tim; i = i + 1)
-            {
-                tmp += anyToString(y);
-            }
-            return tmp;
+            return repeat_str(anyToString(y), x);
         }
         else if (isFloat(x) || isFloat(y))
             return anyToDouble(x) * anyToDouble(y);
