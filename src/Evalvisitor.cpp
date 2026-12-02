@@ -163,7 +163,11 @@ static std::string transfer_string(const std::string &s)
 
 static std::string repeat_str(const std::string &s, const std::any &count)
 {
+    if (s.empty())
+        return "";
     LL tim = anyToLL(count);
+    if (tim <= LL(0))
+        return "";
     std::ostringstream oss;
     oss << tim;
     long long times;
